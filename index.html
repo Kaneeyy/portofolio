@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexander Wei — Luxury Portfolio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            body: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            luxury: {
+              black: '#0a0a0a',
+              deep: '#111111',
+              gold: '#c9a227',
+              bronze: '#b87333',
+              cream: '#f5f0e6',
+              muted: '#7a7a7a',
+              border: 'rgba(201, 162, 39, 0.2)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-deep: #111111;
+      --fg: #f5f0e6;
+      --muted: #7a7a7a;
+      --accent: #c9a227;
+      --accent-bronze: #b87333;
+      --card: rgba(17, 17, 17, 0.8);
+      --border: rgba(201, 162, 39, 0.2);
+      --glass: rgba(255, 255, 255, 0.03);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    
+    /* Typography */
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    /* Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #c9a227 0%, #e8d48b 50%, #b87333 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Gold Line Accent */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    
+    .gold-line-vertical {
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--accent), transparent);
+    }
+    
+    /* Glassmorphism */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+    }
+    
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    
+    /* Hero Entrance Animation */
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes lineExpand {
+      from { width: 0; }
+      to { width: 120px; }
+    }
+    
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .hero-animate {
+      animation: heroFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    
+    .hero-delay-1 { animation-delay: 0.2s; }
+    .hero-delay-2 { animation-delay: 0.4s; }
+    .hero-delay-3 { animation-delay: 0.6s; }
+    .hero-delay-4 { animation-delay: 0.8s; }
+    
+    /* Magnetic Button */
+    .magnetic-btn {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .magnetic-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bronze));
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+    
+    .magnetic-btn:hover::before {
+      opacity: 1;
+    }
+    
+    /* Portfolio Card */
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.9) 100%);
+      z-index: 1;
+      opacity: 0.7;
+      transition: opacity 0.4s ease;
+    }
+    
+    .portfolio-card:hover::before {
+      opacity: 1;
+    }
+    
+    .portfolio-card:hover {
+      transform: scale(1.02);
+    }
+    
+    .portfolio-card img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .portfolio-card:hover img {
+      transform: scale(1.1);
+    }
+    
+    .portfolio-card .card-content {
+      transform: translateY(20px);
+      opacity: 0.8;
+      transition: all 0.4s ease;
+    }
+    
+    .portfolio-card:hover .card-content {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    /* Skill Bar */
+    .skill-bar {
+      position: relative;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bronze));
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .skill-bar-fill.animate {
+      transform: scaleX(1);
+    }
+    
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--fg);
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Floating Elements */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(10px, -10px) rotate(2deg); }
+      50% { transform: translate(0, -20px) rotate(0deg); }
+      75% { transform: translate(-10px, -10px) rotate(-2deg); }
+    }
+    
+    .float-element {
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+    
+    /* Background Pattern */
+    .bg-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(184, 115, 51, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(201, 162, 39, 0.02) 0%, transparent 30%);
+    }
+    
+    /* Cursor Follower */
+    .cursor-follower {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease, border-width 0.3s ease;
+      transform: translate(-50%, -50%);
+    }
+    
+    .cursor-follower.hover {
+      width: 50px;
+      height: 50px;
+      border-width: 2px;
+    }
+    
+    @media (max-width: 768px) {
+      .cursor-follower {
+        display: none;
+      }
+    }
+    
+    /* Focus States */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    
+    /* Form Inputs */
+    .form-input {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      color: var(--fg);
+      font-family: inherit;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.1);
+    }
+    
+    .form-input::placeholder {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body class="bg-pattern">
+  
+  <!-- Cursor Follower -->
+  <div class="cursor-follower" id="cursor"></div>
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-display text-2xl font-semibold text-gold-gradient">AW</a>
+      
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link font-body text-sm tracking-wider">Tentang</a>
+        <a href="#portfolio" class="nav-link font-body text-sm tracking-wider">Portfolio</a>
+        <a href="#skills" class="nav-link font-body text-sm tracking-wider">Keahlian</a>
+        <a href="#contact" class="nav-link font-body text-sm tracking-wider">Kontak</a>
+      </div>
+      
+      <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+        <span class="w-6 h-px bg-luxury-cream transition-all duration-300" id="menuLine1"></span>
+        <span class="w-6 h-px bg-luxury-cream transition-all duration-300" id="menuLine2"></span>
+        <span class="w-4 h-px bg-luxury-cream transition-all duration-300 ml-auto" id="menuLine3"></span>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="md:hidden absolute top-full left-0 right-0 glass overflow-hidden transition-all duration-500 max-h-0" id="mobileMenu">
+      <div class="flex flex-col items-center gap-6 py-8">
+        <a href="#about" class="nav-link font-body text-sm tracking-wider">Tentang</a>
+        <a href="#portfolio" class="nav-link font-body text-sm tracking-wider">Portfolio</a>
+        <a href="#skills" class="nav-link font-body text-sm tracking-wider">Keahlian</a>
+        <a href="#contact" class="nav-link font-body text-sm tracking-wider">Kontak</a>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
+    <!-- Decorative Elements -->
+    <div class="absolute top-1/4 left-10 w-32 h-32 border border-luxury-border rounded-full float-element opacity-30"></div>
+    <div class="absolute bottom-1/4 right-10 w-48 h-48 border border-luxury-border rounded-full float-element opacity-20" style="animation-delay: -4s;"></div>
+    <div class="absolute top-1/3 right-1/4 w-2 h-2 bg-luxury-gold rounded-full float-element opacity-60" style="animation-delay: -2s;"></div>
+    <div class="absolute bottom-1/3 left-1/4 w-3 h-3 bg-luxury-bronze rounded-full float-element opacity-40" style="animation-delay: -6s;"></div>
+    
+    <div class="text-center relative z-10">
+      <!-- Label -->
+      <p class="hero-animate hero-delay-1 font-body text-xs tracking-[0.3em] text-luxury-muted uppercase mb-6">
+        Portfolio 2024
+      </p>
+      
+      <!-- Main Title -->
+      <h1 class="hero-animate hero-delay-2 font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light mb-4">
+        <span class="text-luxury-cream">Alexander</span>
+      </h1>
+      <h1 class="hero-animate hero-delay-2 font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold mb-8">
+        <span class="text-gold-gradient">Wei</span>
+      </h1>
+      
+      <!-- Gold Line -->
+      <div class="hero-animate hero-delay-3 gold-line mx-auto mb-8" style="width: 120px;"></div>
+      
+      <!-- Subtitle -->
+      <p class="hero-animate hero-delay-3 font-body text-lg md:text-xl text-luxury-muted max-w-xl mx-auto mb-12 font-light">
+        Creative Developer & Digital Artisan
+        <br>
+        <span class="text-sm text-luxury-muted/70">Menciptakan pengalaman digital yang memukau</span>
+      </p>
+      
+      <!-- CTA Buttons -->
+      <div class="hero-animate hero-delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#portfolio" class="magnetic-btn px-8 py-4 bg-luxury-gold text-luxury-black font-body text-sm tracking-wider font-medium hover:bg-luxury-bronze transition-colors">
+          Lihat Karya
+        </a>
+        <a href="#contact" class="magnetic-btn px-8 py-4 border border-luxury-border text-luxury-cream font-body text-sm tracking-wider hover:border-luxury-gold transition-colors">
+          Hubungi Saya
+        </a>
+      </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 hero-animate hero-delay-4">
+      <span class="font-body text-xs tracking-[0.2em] text-luxury-muted uppercase">Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-luxury-gold to-transparent"></div>
+    </div>
+  </section>
+  
+  <!-- About Section -->
+  <section id="about" class="py-32 px-6 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Image Side -->
+        <div class="reveal relative">
+          <div class="aspect-[3/4] relative">
+            <img 
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop&crop=face" 
+              alt="Portrait"
+              class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+            >
+            <!-- Frame -->
+            <div class="absolute -inset-4 border border-luxury-border -z-10"></div>
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 border border-luxury-gold/30"></div>
+          </div>
+        </div>
+        
+        <!-- Content Side -->
+        <div>
+          <p class="reveal font-body text-xs tracking-[0.3em] text-luxury-gold uppercase mb-4">Tentang Saya</p>
+          <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light text-luxury-cream mb-6">
+            Passion untuk<br>
+            <span class="text-gold-gradient font-medium">Keunggulan Digital</span>
+          </h2>
+          <div class="reveal reveal-delay-2 gold-line w-24 mb-8"></div>
+          
+          <p class="reveal reveal-delay-2 font-body text-luxury-muted leading-relaxed mb-6">
+            Dengan pengalaman lebih dari 8 tahun dalam industri kreatif, saya telah membantu berbagai brand premium dan startup untuk mewujudkan visi digital mereka. Fokus saya adalah menciptakan pengalaman yang tidak hanya indah, tetapi juga bermakna.
+          </p>
+          
+          <p class="reveal reveal-delay-3 font-body text-luxury-muted leading-relaxed mb-8">
+            Setiap proyek adalah kesempatan untuk menciptakan sesuatu yang luar biasa. Dari website hingga aplikasi mobile, saya memastikan setiap detail diperhatikan dengan cermat.
+          </p>
+          
+          <!-- Stats -->
+          <div class="reveal reveal-delay-4 grid grid-cols-3 gap-8">
+            <div class="text-center">
+              <p class="font-display text-4xl text-gold-gradient font-semibold">8+</p>
+              <p class="font-body text-xs text-luxury-muted tracking-wider mt-2">Tahun Pengalaman</p>
+            </div>
+            <div class="text-center">
+              <p class="font-display text-4xl text-gold-gradient font-semibold">120+</p>
+              <p class="font-body text-xs text-luxury-muted tracking-wider mt-2">Proyek Selesai</p>
+            </div>
+            <div class="text-center">
+              <p class="font-display text-4xl text-gold-gradient font-semibold">50+</p>
+              <p class="font-body text-xs text-luxury-muted tracking-wider mt-2">Klien Puas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-32 px-6 bg-luxury-deep relative overflow-hidden">
+    <!-- Background Decoration -->
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-luxury-gold/20 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-luxury-gold/20 to-transparent"></div>
+    
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-20">
+        <p class="reveal font-body text-xs tracking-[0.3em] text-luxury-gold uppercase mb-4">Portfolio</p>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light text-luxury-cream">
+          Karya <span class="text-gold-gradient font-medium">Terpilih</span>
+        </h2>
+      </div>
+      
+      <!-- Portfolio Grid -->
+      <div class="grid md:grid-cols-2 gap-8" id="portfolioGrid">
+        <!-- Portfolio items will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+  
+  <!-- Skills Section -->
+  <section id="skills" class="py-32 px-6 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <!-- Skills List -->
+        <div>
+          <p class="reveal font-body text-xs tracking-[0.3em] text-luxury-gold uppercase mb-4">Keahlian</p>
+          <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-light text-luxury-cream mb-12">
+            Kemampuan<br><span class="text-gold-gradient font-medium">Profesional</span>
+          </h2>
+          
+          <div class="space-y-8" id="skillsContainer">
+            <!-- Skills will be rendered by JS -->
+          </div>
+        </div>
+        
+        <!-- Services -->
+        <div>
+          <p class="reveal font-body text-xs tracking-[0.3em] text-luxury-gold uppercase mb-4">Layanan</p>
+          <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-light text-luxury-cream mb-12">
+            Apa yang<br><span class="text-gold-gradient font-medium">Saya Tawarkan</span>
+          </h2>
+          
+          <div class="space-y-6" id="servicesContainer">
+            <!-- Services will be rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="py-32 px-6 bg-luxury-deep relative overflow-hidden">
+    <!-- Background Decoration -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-luxury-gold/5 rounded-full"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-luxury-gold/3 rounded-full"></div>
+    
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div class="text-center mb-16">
+        <p class="reveal font-body text-xs tracking-[0.3em] text-luxury-gold uppercase mb-4">Kontak</p>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light text-luxury-cream mb-6">
+          Mari <span class="text-gold-gradient font-medium">Berkolaborasi</span>
+        </h2>
+        <p class="reveal reveal-delay-2 font-body text-luxury-muted max-w-lg mx-auto">
+          Punya proyek menarik? Saya selalu terbuka untuk mendiskusikan ide-ide baru dan peluang kerjasama.
+        </p>
+      </div>
+      
+      <!-- Contact Form -->
+      <form class="reveal reveal-delay-3 space-y-6" id="contactForm">
+        <div class="grid md:grid-cols-2 gap-6">
+          <input type="text" placeholder="Nama Anda" class="form-input w-full" required>
+          <input type="email" placeholder="Email Anda" class="form-input w-full" required>
+        </div>
+        <input type="text" placeholder="Subjek" class="form-input w-full">
+        <textarea placeholder="Pesan Anda..." rows="5" class="form-input w-full resize-none" required></textarea>
+        <div class="text-center">
+          <button type="submit" class="magnetic-btn px-12 py-4 bg-luxury-gold text-luxury-black font-body text-sm tracking-wider font-medium hover:bg-luxury-bronze transition-colors">
+            Kirim Pesan
+          </button>
+        </div>
+      </form>
+      
+      <!-- Contact Info -->
+      <div class="reveal reveal-delay-4 flex flex-wrap justify-center gap-8 mt-16">
+        <a href="mailto:hello@alexanderwei.com" class="flex items-center gap-3 text-luxury-muted hover:text-luxury-gold transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span class="font-body text-sm">hello@alexanderwei.com</span>
+        </a>
+        <a href="tel:+6281234567890" class="flex items-center gap-3 text-luxury-muted hover:text-luxury-gold transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span class="font-body text-sm">+62 812 3456 7890</span>
+        </a>
+        <div class="flex items-center gap-3 text-luxury-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="font-body text-sm">Jakarta, Indonesia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-luxury-border">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-body text-xs text-luxury-muted">
+        2024 Alexander Wei. All rights reserved.
+      </p>
+      
+      <!-- Social Links -->
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-luxury-muted hover:text-luxury-gold transition-colors" aria-label="Instagram">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="#" class="text-luxury-muted hover:text-luxury-gold transition-colors" aria-label="LinkedIn">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="#" class="text-luxury-muted hover:text-luxury-gold transition-colors" aria-label="GitHub">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="#" class="text-luxury-muted hover:text-luxury-gold transition-colors" aria-label="Dribbble">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0c-6.628 0-12 5.373-12 12s5.372 12 12 12 12-5.373 12-12-5.372-12-12-12zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073-.244-.563-.497-1.125-.767-1.68 2.31-1 4.165-2.358 5.548-4.082 1.35 1.594 2.197 3.619 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68-1.016-1.861-2.178-3.676-3.488-5.438.779-.197 1.591-.314 2.431-.314 2.275 0 4.368.779 6.043 2.072zm-10.516-.993c1.331 1.742 2.511 3.538 3.537 5.381-2.43.715-5.331 1.082-8.684 1.105.692-2.835 2.601-5.193 5.147-6.486zm-5.44 8.834l.013-.256c3.849-.005 7.169-.448 9.95-1.322.233.475.456.952.67 1.432-3.38 1.057-6.165 3.222-8.337 6.48-1.432-1.719-2.296-3.927-2.296-6.334zm3.829 7.81c1.969-3.088 4.482-5.098 7.598-6.027.928 2.42 1.609 4.91 2.043 7.46-3.349 1.291-6.953.666-9.641-1.433zm11.586.43c-.438-2.353-1.08-4.653-1.92-6.897 1.876-.265 3.94-.196 6.199.196-.437 2.786-2.028 5.192-4.279 6.701z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    // ==========================================
+    // DATA YANG BISA ANDA EDIT
+    // ==========================================
+    
+    const PORTFOLIO_DATA = {
+      // Informasi Personal
+      personal: {
+        name: "Alexander Wei",
+        title: "Creative Developer & Digital Artisan",
+        email: "hello@alexanderwei.com",
+        phone: "+62 812 3456 7890",
+        location: "Jakarta, Indonesia",
+        bio: "Dengan pengalaman lebih dari 8 tahun dalam industri kreatif, saya telah membantu berbagai brand premium dan startup untuk mewujudkan visi digital mereka."
+      },
+      
+      // Portfolio Items
+      portfolio: [
+        {
+          title: "Lumina Hotel",
+          category: "Website Design",
+          description: "Redesign website untuk hotel bintang 5 dengan pengalaman booking yang seamless",
+          image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&h=600&fit=crop",
+          link: "#"
+        },
+        {
+          title: "Aurora Jewelry",
+          category: "E-Commerce",
+          description: "Platform e-commerce premium untuk brand perhiasan mewah",
+          image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=600&fit=crop",
+          link: "#"
+        },
+        {
+          title: "Noir Studio",
+          category: "Branding",
+          description: "Identitas visual lengkap untuk studio fotografi high-end",
+          image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop",
+          link: "#"
+        },
+        {
+          title: "Essence Parfum",
+          category: "Interactive Experience",
+          description: "Website interaktif dengan AR untuk preview produk parfum",
+          image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&h=600&fit=crop",
+          link: "#"
+        }
+      ],
+      
+      // Skills
+      skills: [
+        { name: "Frontend Development", level: 95 },
+        { name: "UI/UX Design", level: 90 },
+        { name: "Backend Development", level: 85 },
+        { name: "Motion Design", level: 80 },
+        { name: "Brand Strategy", level: 75 }
+      ],
+      
+      // Services
+      services: [
+        {
+          title: "Web Development",
+          description: "Website premium dengan performa optimal dan pengalaman pengguna luar biasa"
+        },
+        {
+          title: "UI/UX Design",
+          description: "Desain antarmuka yang elegan dan intuitif untuk produk digital Anda"
+        },
+        {
+          title: "Brand Identity",
+          description: "Identitas visual yang kuat dan memorable untuk bisnis Anda"
+        },
+        {
+          title: "Digital Strategy",
+          description: "Strategi digital komprehensif untuk pertumbuhan bisnis"
+        }
+      ],
+      
+      // Social Media Links
+      socials: {
+        instagram: "https://instagram.com",
+        linkedin: "https://linkedin.com",
+        github: "https://github.com",
+        dribbble: "https://dribbble.com"
+      }
+    };
+    
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      initCursor();
+      initNavigation();
+      initRevealAnimations();
+      renderPortfolio();
+      renderSkills();
+      renderServices();
+      initContactForm();
+      initParallax();
+    });
+    
+    // ==========================================
+    // CURSOR FOLLOWER
+    // ==========================================
+    
+    function initCursor() {
+      const cursor = document.getElementById('cursor');
+      if (!cursor) return;
+      
+      let mouseX = 0;
+      let mouseY = 0;
+      let cursorX = 0;
+      let cursorY = 0;
+      
+      document.addEventListener('mousemove', function(e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+      
+      function animateCursor() {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+      
+      // Hover effect on interactive elements
+      const interactiveElements = document.querySelectorAll('a, button, .portfolio-card');
+      interactiveElements.forEach(function(el) {
+        el.addEventListener('mouseenter', function() {
+          cursor.classList.add('hover');
+        });
+        el.addEventListener('mouseleave', function() {
+          cursor.classList.remove('hover');
+        });
+      });
+    }
+    
+    // ==========================================
+    // NAVIGATION
+    // ==========================================
+    
+    function initNavigation() {
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuLine1 = document.getElementById('menuLine1');
+      const menuLine2 = document.getElementById('menuLine2');
+      const menuLine3 = document.getElementById('menuLine3');
+      
+      let isOpen = false;
+      
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function() {
+          isOpen = !isOpen;
+          
+          if (isOpen) {
+            mobileMenu.style.maxHeight = '300px';
+            menuLine1.style.transform = 'rotate(45deg) translate(3px, 3px)';
+            menuLine2.style.opacity = '0';
+            menuLine3.style.transform = 'rotate(-45deg) translate(-1px, 1px)';
+            menuLine3.style.width = '24px';
+          } else {
+            mobileMenu.style.maxHeight = '0';
+            menuLine1.style.transform = '';
+            menuLine2.style.opacity = '1';
+            menuLine3.style.transform = '';
+            menuLine3.style.width = '16px';
+          }
+        });
+        
+        // Close menu when clicking links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(function(link) {
+          link.addEventListener('click', function() {
+            isOpen = false;
+            mobileMenu.style.maxHeight = '0';
+            menuLine1.style.transform = '';
+            menuLine2.style.opacity = '1';
+            menuLine3.style.transform = '';
+            menuLine3.style.width = '16px';
+          });
+        });
+      }
+      
+      // Navbar background on scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+          navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+        } else {
+          navbar.style.background = 'rgba(255, 255, 255, 0.03)';
+        }
+      });
+    }
+    
+    // ==========================================
+    // REVEAL ANIMATIONS
+    // ==========================================
+    
+    function initRevealAnimations() {
+      const reveals = document.querySelectorAll('.reveal');
+      
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+      
+      reveals.forEach(function(el) {
+        observer.observe(el);
+      });
+    }
+    
+    // ==========================================
+    // RENDER PORTFOLIO
+    // ==========================================
+    
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = PORTFOLIO_DATA.portfolio.map(function(item, index) {
+        return '<article class="portfolio-card reveal reveal-delay-' + (index + 1) + ' aspect-[4/3]">' +
+          '<img src="' + item.image + '" alt="' + item.title + '" class="w-full h-full object-cover">' +
+          '<div class="absolute inset-0 z-10 flex flex-col justify-end p-8">' +
+            '<p class="font-body text-xs tracking-[0.2em] text-luxury-gold uppercase mb-2">' + item.category + '</p>' +
+            '<h3 class="font-display text-2xl md:text-3xl text-luxury-cream mb-2">' + item.title + '</h3>' +
+            '<p class="font-body text-sm text-luxury-muted card-content">' + item.description + '</p>' +
+            '<a href="' + item.link + '" class="inline-flex items-center gap-2 font-body text-sm text-luxury-gold mt-4 card-content hover:gap-4 transition-all">' +
+              'Lihat Proyek' +
+              '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>' +
+              '</svg>' +
+            '</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      
+      // Re-init reveal animations for new elements
+      initRevealAnimations();
+    }
+    
+    // ==========================================
+    // RENDER SKILLS
+    // ==========================================
+    
+    function renderSkills() {
+      const container = document.getElementById('skillsContainer');
+      if (!container) return;
+      
+      container.innerHTML = PORTFOLIO_DATA.skills.map(function(skill, index) {
+        return '<div class="reveal reveal-delay-' + (index + 1) + '">' +
+          '<div class="flex justify-between items-center mb-3">' +
+            '<span class="font-body text-luxury-cream">' + skill.name + '</span>' +
+            '<span class="font-body text-sm text-luxury-gold">' + skill.level + '%</span>' +
+          '</div>' +
+          '<div class="skill-bar">' +
+            '<div class="skill-bar-fill" style="width: ' + skill.level + '%" data-width="' + skill.level + '"></div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      
+      // Animate skill bars on scroll
+      const skillBars = document.querySelectorAll('.skill-bar-fill');
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      skillBars.forEach(function(bar) {
+        observer.observe(bar);
+      });
+    }
+    
+    // ==========================================
+    // RENDER SERVICES
+    // ==========================================
+    
+    function renderServices() {
+      const container = document.getElementById('servicesContainer');
+      if (!container) return;
+      
+      container.innerHTML = PORTFOLIO_DATA.services.map(function(service, index) {
+        return '<div class="reveal reveal-delay-' + (index + 1) + ' glass p-6 hover:border-luxury-gold/50 transition-colors group">' +
+          '<div class="flex items-start gap-4">' +
+            '<span class="font-display text-3xl text-luxury-gold/30 group-hover:text-luxury-gold transition-colors">0' + (index + 1) + '</span>' +
+            '<div>' +
+              '<h4 class="font-display text-xl text-luxury-cream mb-2">' + service.title + '</h4>' +
+              '<p class="font-body text-sm text-luxury-muted">' + service.description + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      
+      initRevealAnimations();
+    }
+    
+    // ==========================================
+    // CONTACT FORM
+    // ==========================================
+    
+    function initContactForm() {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+      
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Here you would typically send the form data to a server
+        // For now, we'll just show a success message
+        const button = form.querySelector('button[type="submit"]');
+        const originalText = button.textContent;
+        
+        button.textContent = 'Pesan Terkirim!';
+        button.style.background = '#2a9d8f';
+        
+        setTimeout(function() {
+          button.textContent = originalText;
+          button.style.background = '';
+          form.reset();
+        }, 3000);
+      });
+    }
+    
+    // ==========================================
+    // PARALLAX EFFECT
+    // ==========================================
+    
+    function initParallax() {
+      const floatElements = document.querySelectorAll('.float-element');
+      
+      window.addEventListener('scroll', function() {
+        const scrollY = window.scrollY;
+        
+        floatElements.forEach(function(el, index) {
+          const speed = 0.05 + (index * 0.02);
+          el.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
